@@ -186,6 +186,16 @@ start_btn.on_click = start_game
 quit_btn.on_click = quit_game
 replay_btn.on_click = reset_game
 
+def generate_food_loc(oldpos):
+  while(True):
+    gen = (randint(1,int(half-2)), 0, randint(1,int(half-2)))
+    isfound = False
+    for locs in oldpos:
+      if gen == locs:
+        isfound = True
+        break
+    if not isfound:
+      return gen
 def update():
   global timer, gameover, createfood, food, body, oldpos, score, mydelay, score_text, snake, game_over_text, top, bottom, left, right, replay_btn
   if gameover:
@@ -196,7 +206,7 @@ def update():
       parent = world,
       model='sphere',
       scale = 0.4,
-      position = (randint(1,int(half-2)), 0, randint(1,int(half-2))),
+      position = generate_food_loc(oldpos),
       texture='food.jpg',
     )
     createfood = False
